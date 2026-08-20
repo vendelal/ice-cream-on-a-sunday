@@ -1,4 +1,5 @@
 import React from 'react'
+import { graphql } from 'gatsby'
 import get from 'lodash/get'
 import styled from 'styled-components'
 import Helmet from 'react-helmet'
@@ -98,4 +99,3 @@ export const pageQuery = graphql`
     }
   }
 `
-
