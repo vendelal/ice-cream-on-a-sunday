@@ -1,8 +1,6 @@
 import React from 'react'
-import Link from 'gatsby-link'
 import styled from 'styled-components'
 import Helmet from 'react-helmet'
-import get from 'lodash/get'
 
 import favicon16 from "../images/favicon-16x16.png";
 import favicon32 from "../images/favicon-32x32.png";
@@ -75,25 +73,11 @@ const FooterCopyright = styled.small`
 
 class Template extends React.Component {
   render() {
-    const { location, children } = this.props
+    const { children } = this.props
     let header
+    header = <SiteHeader />
 
-    let rootPath = `/`
-    if (typeof __PREFIX_PATHS__ !== `undefined` && __PREFIX_PATHS__) {
-      rootPath = __PATH_PREFIX__ + `/`
-    }
-
-    if (location.pathname === rootPath) {
-      header = (
-        <SiteHeader />
-      )
-    } else {
-      header = (
-        <SiteHeader />
-      )
-    }
-
-    const siteTitle = get(this, 'props.data.site.siteMetadata.title')
+    const siteTitle = 'Ice Cream on a Sunday'
 
     let helmet = (
       <Helmet
@@ -146,7 +130,7 @@ class Template extends React.Component {
       <div>
         {helmet}
         {header}
-        {children()}
+        {children}
         {footer}
       </div>
     )
@@ -154,13 +138,3 @@ class Template extends React.Component {
 }
 
 export default Template
-
-export const pageQuery = graphql`
-  query HomeQuery {
-    site {
-      siteMetadata {
-        title
-      }
-    }
-  }
-`
